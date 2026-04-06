@@ -1,0 +1,44 @@
+# Environment Module Configuration
+# Controls: observation window, reward parameters, action space settings
+
+observation:
+  window_size: 60          # lookback candles; 15m×60 = 15hr context window
+  include_account_state: true
+  account_state_dim: 4     # [position, unrealized_pnl, balance_ratio, leverage_used]
+
+# Symbol embedding settings (also used by models)
+embedding:
+  mode: learned            # learned / onehot
+  dim: 8                   # embedding vector size
+
+# Stage 1: Decision Agent action space
+# Box([-1, 0], [1, 1]) — direction ∈ [-1,1], confidence ∈ [0,1]
+action_stage1:
+  direction_range: [-1.0, 1.0]
+  confidence_range: [0.0, 1.0]
+
+# Stage 2: Position Agent action space
+# Box([0,1,0,0], [1,10,0.5,0.5]) — position_size, leverage, tp_ratio, sl_ratio
+action_stage2:
+  position_size_range: [0.0, 1.0]
+  leverage_range: [1.0, 10.0]
+  tp_ratio_range: [0.005, 0.5]
+  sl_ratio_range: [0.005, 0.5]
+
+# Reward function coefficients: r = α·Sharpe - β·MDD - γ·TransactionCost
+reward:
+  alpha: 1.0               # Sharpe increment weight
+  beta: 0.5                # MDD penalty weight
+  gamma: 0.001             # transaction cost penalty weight
+  mdd_threshold: 0.1       # drawdown % that starts being penalized
+  sharpe_window: 20        # rolling window for Sharpe calculation
+
+# Environment mechanics
+env:
+  initial_balance: 10000.0  # USDT
+  trading_fee: 0.00055      # Bybit maker fee (0.055%)
+  max_leverage: 10
+  direction_threshold: 0.1  # |direction| < threshold → HOLD
+  train_split: 0.8          # fraction used for training
+  val_split: 0.1
+  test_split: 0.1

@@ -1,0 +1,38 @@
+# Training Module Configuration
+# Controls: SAC hyperparameters, training rounds, log backend
+
+run_id: null               # null = auto-generate timestamp-based id
+
+# SAC Hyperparameters
+sac:
+  gamma: 0.99              # discount factor
+  tau: 0.005               # soft update coefficient
+  lr_actor: 3.0e-4
+  lr_critic: 3.0e-4
+  lr_alpha: 3.0e-4         # entropy temperature learning rate
+  alpha_init: 0.2          # initial entropy temperature
+  auto_alpha: true         # adaptive entropy tuning
+  hidden_dim: 256
+  batch_size: 512
+  replay_buffer_size: 1_000_000
+  warmup_steps: 1000       # random actions before training starts
+
+# Training schedule
+training:
+  stage1_episodes: 500
+  stage2_episodes: 500
+  steps_per_episode: 1000
+  eval_every: 50           # evaluate every N episodes
+  checkpoint_every: 40    # save checkpoint every N episodes
+  resume_from: null        # path to checkpoint dir, null = start fresh
+
+# Logging backend
+logging:
+  backend: tensorboard     # tensorboard / wandb
+  wandb_project: crypto-drl-trading
+  wandb_entity: null       # set your W&B entity here
+  log_dir: runs/train
+
+# Shared embedding between Stage 1 and Stage 2
+model:
+  share_embedding: true    # share SymbolEmbedding weights across both agents

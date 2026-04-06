@@ -1,0 +1,31 @@
+# Data Module Configuration
+# Controls: symbol list, time range, data source settings
+
+exchange: bybit
+
+symbols:
+  - BTCUSDT    # 市場領頭，流動性最高，最穩定
+  - ETHUSDT    # 智能合約龍頭，有獨立週期
+  - BNBUSDT    # 交易所代幣，抗跌性強
+  - SOLUSDT    # 高 Beta 山寨，暴漲暴跌（2021 起才有數據）
+  - XRPUSDT    # 法律事件驅動，非典型走勢
+
+timeframe: "15m"         # 1m / 5m / 15m / 1h
+                         # 15m: 短中線平衡，5年≈175,000根/幣，訓練效率佳
+limit: 1000              # candles per request batch
+
+history:
+  # 2020-01-01 起涵蓋完整 4 個週期：
+  #   COVID崩盤(2020Q1) → 大牛市(2020-2021) → 大熊市(2022) → 復甦(2023) → 新牛市(2024-2025)
+  # SOLUSDT 在 Bybit 約 2021 起才有數據，屆時會從有數據的時間點開始
+  start: "2020-01-01"
+  end: null              # null = up to now
+
+storage:
+  format: parquet        # parquet / csv
+  dir: data/cache        # relative to project root
+
+# Reserved: external signal inputs (not implemented in Phase 1)
+external_indicators:
+  enabled: false
+  sources: []            # e.g. ["fear_greed", "onchain_volume"]

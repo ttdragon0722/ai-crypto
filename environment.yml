@@ -1,0 +1,23 @@
+name: ai-stock
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26.4
+  - pandas=2.2.1
+  - matplotlib=3.8.3
+  - scikit-learn=1.4.1
+  - pip:
+      - gymnasium==0.29.1
+      - stable-baselines3[extra]==2.3.2
+      - sb3-contrib==2.3.0
+      - pandas-ta==0.3.14b0
+      - FinMind==0.7.2
+      - fugle-realtime==1.0.2
+      - python-dotenv==1.0.1
+      - tqdm==4.66.2
+      - tensorboard==2.16.2
+      - torch==2.2.1
+      - rich==13.7.1
